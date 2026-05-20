@@ -18,7 +18,7 @@ function AdminOrders() {
   });
 
   const updateStatus = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: string }) => {
+    mutationFn: async ({ id, status }: { id: string; status: typeof statuses[number] }) => {
       const { error } = await supabase.from("orders").update({ status }).eq("id", id);
       if (error) throw error;
     },
@@ -39,7 +39,7 @@ function AdminOrders() {
                   <p className="text-xs text-muted-foreground">#{o.id.slice(0, 8)} · {new Date(o.created_at).toLocaleString()}</p>
                   <p className="text-xs text-muted-foreground mt-1">{o.shipping_phone} · {o.shipping_address}</p>
                 </div>
-                <Select value={o.status} onValueChange={(v) => updateStatus.mutate({ id: o.id, status: v })}>
+                <Select value={o.status} onValueChange={(v) => updateStatus.mutate({ id: o.id, status: v as typeof statuses[number] })}>
                   <SelectTrigger className="w-[160px]"><SelectValue /></SelectTrigger>
                   <SelectContent>{statuses.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
                 </Select>
